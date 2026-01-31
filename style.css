@@ -587,8 +587,20 @@ button {
     overflow: hidden;
     position: relative;
     transform: scale(0.9);
-    /* Slight scale down to fit screens better */
     transform-origin: top center;
+
+    /* User Background Preference (Preserved but fixed) */
+    /* background-image: url(bg-image2.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat; */
+}
+
+.bg_animi {
+    background-image: url(bg-image2.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 /* ================================ */
@@ -815,4 +827,191 @@ button {
     padding-left: 15px;
     margin: 35px 0 20px 0;
     text-transform: uppercase;
+}
+
+/* ================================ */
+/* ANIMATIONS & SPLASH SCREEN */
+/* ================================ */
+
+/* Splash Screen Overlay */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    /* Top most */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(300deg, #0f172a, #312e81, #5b21b6);
+    background-size: 180% 180%;
+    animation: gradient-animation 6s ease infinite;
+    transition: opacity 0.8s ease-out;
+}
+
+/* Hide Splash */
+#splash-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes gradient-animation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Logo Animation in Splash */
+.splash-logo {
+    font-size: 4rem;
+    color: white;
+    margin-bottom: 20px;
+    animation: bounce-in 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) both;
+}
+
+.splash-text {
+    font-family: var(--font-heading);
+    color: white;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fade-up 0.8s ease forwards 0.5s;
+}
+
+@keyframes bounce-in {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fade-up {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+/* Splash Icon Wrapper and Animation */
+.splash-icon-wrapper {
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.splash-icon {
+    font-size: 120px;
+    color: #FFD700;
+    background: linear-gradient(135deg, #FFD700, #FFA500, #FF6B6B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: splashIconFloat 3s ease-in-out infinite, splashIconRotate 4s linear infinite;
+    filter: drop-shadow(0 10px 30px rgba(255, 215, 0, 0.5));
+}
+
+@keyframes splashIconFloat {
+    0%, 100% {
+        transform: translateY(0px) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.1);
+    }
+}
+
+@keyframes splashIconRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Add sparkle effect */
+.splash-icon-wrapper::before,
+.splash-icon-wrapper::after {
+    content: '✨';
+    position: absolute;
+    font-size: 30px;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.splash-icon-wrapper::before {
+    top: 20%;
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.splash-icon-wrapper::after {
+    bottom: 25%;
+    right: 20%;
+    animation-delay: 1s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Template Card Hover Animation (Mini Templates) */
+.template-card {
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.template-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: 0.6s;
+    z-index: -1;
+}
+
+.template-card:hover::before {
+    transform: translateX(100%);
+}
+
+/* bg_animi class - Animated Gradient */
+.bg_animi {
+    position: relative;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
 }

@@ -18,6 +18,15 @@ let cvData = {
 // INITIALIZATION
 // ============================================
 document.addEventListener('DOMContentLoaded', () => {
+    // Splash Screen Logic
+    setTimeout(() => {
+        const splash = document.getElementById('splash-screen');
+        if (splash) {
+            splash.classList.add('fade-out');
+            setTimeout(() => splash.remove(), 800); // Remove from DOM after transition
+        }
+    }, 2500); // 2.5 seconds display time
+
     checkSession();
     initQuill();
     initEventListeners();
@@ -116,21 +125,60 @@ function showLanding() {
         document.getElementById('landing-user-name').innerText = `Hello, ${currentUser.name}`;
     }
 
-    // Render Demo CV
-    const demoData = getDemoData();
-
-    // Swap data to render demo
-    const originalData = JSON.parse(JSON.stringify(cvData));
-    const tempBackup = cvData;
-    cvData = demoData;
-
-    // Choose a random template or specific one for demo
     const demoArea = document.getElementById('demo-cv-area');
-    if (demoArea) {
-        demoArea.innerHTML = renderFusion();
-    }
+    if (!demoArea) return;
 
-    cvData = tempBackup;
+    // DECISION: Show User's CV or Demo CV?
+    // Check if user has at least a name in their data
+    if (cvData.personal.name && cvData.personal.name.trim() !== '') {
+        // Show REAL User CV
+        let html = '';
+        /* We use currentTemplate or default to fusion if not set */
+        /* Assuming 'currentTemplate' is globally tracked. If not saved in user object, defaults to 'modern' */
+
+        switch (currentTemplate) {
+            case 'modern': html = renderModern(); break;
+            case 'creative': html = renderCreative(); break;
+            case 'minimal': html = renderMinimal(); break;
+            default: html = renderFusion(); break;
+        }
+        demoArea.innerHTML = html;
+
+        // Change text to reflect it's their CV
+        const title = document.querySelector('#landing-section h2');
+        if (title) title.innerText = "Your Resume Preview";
+
+        const sub = document.querySelector('#landing-section p');
+        if (sub) sub.innerText = "Continue editing to perfect it.";
+
+        // Update Button Text
+        const btn = document.querySelector('#landing-section .btn-primary');
+        if (btn) btn.innerHTML = 'Edit CV <i class="fa-solid fa-pen"></i>';
+
+    } else {
+        // Show DEMO CV (User hasn't started yet)
+        const demoData = getDemoData();
+
+        // Swap data to render demo
+        const originalData = JSON.parse(JSON.stringify(cvData));
+        const tempBackup = cvData;
+        cvData = demoData;
+
+        // Render Fusion as the default beautiful demo
+        demoArea.innerHTML = renderFusion();
+
+        cvData = tempBackup;
+
+        // Reset Text for New Users
+        const title = document.querySelector('#landing-section h2');
+        if (title) title.innerText = "Professional Templates";
+
+        const sub = document.querySelector('#landing-section p');
+        if (sub) sub.innerText = "Select a style in the editor. Here is a preview of what you can build.";
+
+        const btn = document.querySelector('#landing-section .btn-primary');
+        if (btn) btn.innerHTML = 'Create CV <i class="fa-solid fa-plus"></i>';
+    }
 }
 
 function getDemoData() {
