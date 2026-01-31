@@ -27,7 +27,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, 2500); // 2.5 seconds display time
 
-    checkSession();
+    // Modifying flow to bypass to dashboard directly when splash starts to fade
+    setTimeout(() => {
+        initGuestSession();
+    }, 2000); // Trigger slightly before splash disappears for smoothness
     initQuill();
     initEventListeners();
 });
@@ -55,13 +58,30 @@ function switchAuth(type) {
     document.getElementById(`${type}-form`).classList.add('active-form');
 }
 
-function checkSession() {
+// function checkSession() {
+//     const sessionUser = localStorage.getItem('activeUser');
+//     if (sessionUser) {
+//         currentUser = JSON.parse(sessionUser);
+//         loadUserData();
+//         showLanding();
+//     }
+// }
+
+function initGuestSession() {
+    // Try to load existing user or create guest
     const sessionUser = localStorage.getItem('activeUser');
     if (sessionUser) {
         currentUser = JSON.parse(sessionUser);
-        loadUserData();
-        showLanding();
+    } else {
+        // Create a temporary guest structure
+        currentUser = {
+            name: 'Guest User',
+            email: 'guest@resumecraft.com',
+            data: cvData // Use default empty/demo data
+        };
     }
+    loadUserData();
+    showDashboard();
 }
 
 function register(e) {

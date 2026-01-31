@@ -29,14 +29,15 @@
 
 body {
     font-family: var(--font-main);
-    background: var(--bg-gradient);
+    background: #0f172a;
+    /* Deep base */
     color: var(--text-main);
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
 }
 
-/* Background Pattern for Texture */
+/* Background Pattern for Texture - Enhanced Fantasy */
 body::before {
     content: '';
     position: absolute;
@@ -44,12 +45,48 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image:
-        radial-gradient(at 0% 0%, rgba(255, 107, 107, 0.15) 0px, transparent 50%),
-        radial-gradient(at 90% 10%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
-        radial-gradient(at 10% 90%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+    background:
+        radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(244, 63, 94, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 60%);
     pointer-events: none;
     z-index: -1;
+    animation: bg-drifting 20s linear infinite alternate;
+}
+
+@keyframes bg-drifting {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.2) rotate(2deg);
+    }
+}
+
+/* Magical Particles */
+body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, white 1px, transparent 1px);
+    background-size: 100px 100px;
+    opacity: 0.1;
+    z-index: -1;
+    animation: floating-particles 60s linear infinite;
+}
+
+@keyframes floating-particles {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 500px 1000px;
+    }
 }
 
 /* UTILITIES */
@@ -115,7 +152,15 @@ button {
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
     border-radius: 16px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25),
+        inset 0 0 15px rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-effect:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(99, 102, 241, 0.2);
 }
 
 .auth-box {
@@ -225,8 +270,10 @@ button {
 
 .btn-primary:hover {
     opacity: 1;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px -10px rgba(99, 102, 241, 0.5);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 30px -10px rgba(99, 102, 241, 0.6),
+        0 0 20px rgba(99, 102, 241, 0.3);
+    filter: brightness(1.1);
 }
 
 .btn-secondary {
@@ -238,8 +285,10 @@ button {
 }
 
 .btn-secondary:hover {
-    background: rgba(99, 102, 241, 0.15);
+    background: rgba(99, 102, 241, 0.2);
     color: white;
+    border-color: #fff;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
 }
 
 .switch-auth {
@@ -355,13 +404,16 @@ button {
 }
 
 .editor-nav li.active {
-    background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, transparent 100%);
-    color: white;
-    border-left: 3px solid var(--primary-color);
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.3) 0%, transparent 100%);
+    color: #fff;
+    border-left: 4px solid var(--primary-color);
+    box-shadow: -10px 0 20px rgba(99, 102, 241, 0.1);
+    transform: translateX(5px);
 }
 
 .editor-nav li.active i {
-    color: var(--primary-color);
+    color: white;
+    text-shadow: 0 0 10px var(--primary-color);
 }
 
 /* Main Content */
@@ -935,9 +987,12 @@ button {
 }
 
 @keyframes splashIconFloat {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0px) scale(1);
     }
+
     50% {
         transform: translateY(-20px) scale(1.1);
     }
@@ -947,6 +1002,7 @@ button {
     0% {
         transform: rotate(0deg);
     }
+
     100% {
         transform: rotate(360deg);
     }
@@ -974,10 +1030,13 @@ button {
 }
 
 @keyframes sparkle {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 0;
         transform: scale(0.5);
     }
+
     50% {
         opacity: 1;
         transform: scale(1.2);
@@ -1014,4 +1073,76 @@ button {
     background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
     background-size: 400% 400%;
     animation: gradient-animation 15s ease infinite;
+}
+
+/* Template Carousel Styles */
+.template-carousel {
+    width: 100%;
+    overflow: hidden;
+    padding: 40px 0;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.carousel-track {
+    display: flex;
+    gap: 40px;
+    width: max-content;
+    animation: scroll-carousel 25s linear infinite;
+    padding: 10px;
+}
+
+.carousel-track:hover {
+    animation-play-state: paused;
+}
+
+.carousel-item {
+    width: 220px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+    /* Make carousel non-clickable as requested */
+    user-select: none;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-item:hover {
+    transform: translateY(-15px) scale(1.08);
+    border-color: rgba(99, 102, 241, 0.6);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.3);
+}
+
+.carousel-item span {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes scroll-carousel {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        /* Total width of 4 unique items (220px + 40px gap) = 260px * 4 = 1040px */
+        transform: translateX(-1040px);
+    }
 }
